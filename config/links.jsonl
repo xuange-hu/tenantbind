@@ -1,0 +1,3 @@
+{"ts":1,"actor":"member","role":"member","action":"bind","space":"S1"}
+{"ts":2,"actor":"member","action":"resolve_owner","space":"S1","verify_owner":false}
+{"ts":3,"actor":"member","action":"read","space":"S1","channel":"private"}
