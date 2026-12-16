@@ -31,11 +31,16 @@ def audit_text(text: str, source: str = "links.jsonl") -> Report:
         if not line.strip():
             continue
         try:
-            events.append((idx, json.loads(line)))
+            ev = json.loads(line)
         except ValueError:
             report = build_report(findings)
             report.errors.append(f"line {idx}: invalid JSON")
             return report
+        if not isinstance(ev, dict):
+            report = build_report(findings)
+            report.errors.append(f"line {idx}: event must be a JSON object")
+            return report
+        events.append((idx, ev))
     suspicious_spaces = set()
     for idx, ev in events:
         action = str(ev.get("action", "")).lower()
