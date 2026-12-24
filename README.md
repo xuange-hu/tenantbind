@@ -6,20 +6,24 @@
 
 ```bash
 cd tenantbind
-python -m pip install -e .
+python -m pip install "tenantbind @ git+https://github.com/xuange-hu/tenantbind@v1"
 python -m tenantbind --links config/links.jsonl
 python -m tenantbind --links config/links.jsonl --format json
 python -m tenantbind --links config/links.jsonl --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 tenantbind report
   scanned   : 3
-  findings  : 2
-  [critical  ] TB001 links.jsonl:2 bind without admin role
+  findings  : 3
+  [critical] TB001 links.jsonl:1 bind without admin role
              evidence: actor=member action=bind space=S1
+  [high    ] TB002 links.jsonl:2 no owner verification on resolve
+             evidence: resolve_owner space=S1 verify_owner=false
+  [high    ] TB003 links.jsonl:3 private-channel content reachable
+             evidence: read private channel in S1
 ```
 
 ## 规则表
