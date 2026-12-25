@@ -1,5 +1,8 @@
 # tenantbind
 
+
+[![ci](https://github.com/xuange-hu/tenantbind/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/tenantbind/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/tenantbind/releases/tag/v1)
+
 **非管理员把外部聊天空间绑到自己账号，随即读到别人的 bot 消息与私有频道内容。tenantbind 用「空间归属 × 绑定者角色 × 是否校验 owner」三元组定位越权绑定。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
